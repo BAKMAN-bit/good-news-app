@@ -1,0 +1,28 @@
+{
+  "news": [
+    {
+      "id": "2026-01-25",
+      "headline": "Weltweiter CO₂-Ausstoß sinkt erstmals seit Beginn der Messungen",
+      "text": "Erstmals in der Geschichte der systematischen Erfassung ist der weltweite CO₂-Ausstoß im vergangenen Jahr gesunken – und das trotz wachsender Weltwirtschaft. Der Rückgang um 1,2 Prozent wurde vor allem durch den massiven Ausbau erneuerbarer Energien in China, Europa und den USA ermöglicht. Experten sehen darin einen historischen Wendepunkt.",
+      "source": "International Energy Agency (IEA)",
+      "publish_date": "2026-01-25",
+      "status": "published"
+    },
+    {
+      "id": "2026-01-26",
+      "headline": "Neue Therapie heilt 90% der Sichelzellenanämie-Patienten",
+      "text": "Eine bahnbrechende Gentherapie zeigt in klinischen Studien eine Heilungsrate von über 90 Prozent bei Sichelzellenanämie. Die Behandlung, die nur eine einmalige Anwendung erfordert, könnte das Leben von Millionen Menschen weltweit grundlegend verbessern. Die Zulassung wird noch in diesem Jahr erwartet.",
+      "source": "New England Journal of Medicine",
+      "publish_date": "2026-01-26",
+      "status": "scheduled"
+    },
+    {
+      "id": "2026-01-27",
+      "headline": "Ozeane erholen sich schneller als erwartet",
+      "text": "Eine neue Langzeitstudie zeigt: Die Meeresschutzgebiete der letzten zehn Jahre wirken. Die Fischbestände in geschützten Zonen haben sich verdoppelt, Korallenriffe zeigen erste Zeichen der Regeneration. Das internationale Forscherteam spricht von einem \"Hoffnungsschimmer für die Ozeane\".",
+      "source": "Nature Sustainability",
+      "publish_date": "2026-01-27",
+      "status": "scheduled"
+    }
+  ]
+}
