@@ -2,18 +2,154 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Basis-Styles für die App */
+/* CSS-Variablen werden aus project.config.ts übernommen */
+:root {
+  --color-primary: #2D5A27;
+  --color-background: #F7F5F2;
+  --color-text: #1A1A1A;
+  --color-muted: #6B6B6B;
+  --font-headline: "Mark Pro Ultra", Impact, "Arial Black", sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-size-base: 16px;
+}
+
+/* Dark Mode Variablen */
+[data-theme="dark"] {
+  --color-background: #1A1A1A;
+  --color-text: #F5F5F5;
+  --color-muted: #A0A0A0;
+  --color-primary: #4A8F42;
+}
+
+/* Mark Pro Ultra Font - lege die Font-Dateien in /public/fonts/ ab */
+@font-face {
+  font-family: 'Mark Pro Ultra';
+  src: url('/fonts/MarkPro-Ultra.woff2') format('woff2'),
+       url('/fonts/MarkPro-Ultra.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   scroll-behavior: smooth;
+  font-size: var(--font-size-base);
 }
 
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Verhindert Text-Selection beim Teilen-Button */
 .no-select {
   -webkit-user-select: none;
   user-select: none;
+}
+
+/* Utility-Klassen für Config-Farben */
+.text-primary { color: var(--color-primary); }
+.text-muted { color: var(--color-muted); }
+.bg-primary { background-color: var(--color-primary); }
+.bg-background { background-color: var(--color-background); }
+.font-headline { font-family: var(--font-headline); }
+.font-body { font-family: var(--font-body); }
+
+/* Fade-In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in-delay-1 {
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out 0.1s forwards;
+}
+
+.animate-fade-in-delay-2 {
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out 0.2s forwards;
+}
+
+.animate-fade-in-delay-3 {
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out 0.3s forwards;
+}
+
+/* Kontext Expand Animation */
+.context-expand {
+  animation: expandIn 0.3s ease-out forwards;
+}
+
+@keyframes expandIn {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 200px;
+  }
+}
+
+/* Focus-Visible für Keyboard-Navigation */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduzierte Bewegung respektieren */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Schriftgrößen-Anpassung */
+[data-font-size="small"] {
+  --font-size-base: 14px;
+}
+
+[data-font-size="normal"] {
+  --font-size-base: 16px;
+}
+
+[data-font-size="large"] {
+  --font-size-base: 18px;
+}
+
+[data-font-size="xlarge"] {
+  --font-size-base: 20px;
 }

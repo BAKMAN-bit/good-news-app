@@ -1,28 +1,111 @@
 {
   "news": [
     {
-      "id": "2026-01-25",
-      "headline": "Weltweiter CO₂-Ausstoß sinkt erstmals seit Beginn der Messungen",
-      "text": "Erstmals in der Geschichte der systematischen Erfassung ist der weltweite CO₂-Ausstoß im vergangenen Jahr gesunken – und das trotz wachsender Weltwirtschaft. Der Rückgang um 1,2 Prozent wurde vor allem durch den massiven Ausbau erneuerbarer Energien in China, Europa und den USA ermöglicht. Experten sehen darin einen historischen Wendepunkt.",
-      "source": "International Energy Agency (IEA)",
-      "publish_date": "2026-01-25",
-      "status": "published"
+      "id": "1771417810552-fmvmjxyrg",
+      "headline": "Die ist eine Testtext",
+      "body": "Ich habe heute die Applikation bis zu diesem Stand entwickelt. Ich möchte nun gerne testen, welche Funktion bereits implementiert sind und wie gut die Performance ist. Aus diesem Grund schreibe ich hier einen belanglosen Text ein. Einfach nur deshalb, um die empfohlenen 200 - 500 Zeichen zu nutzen. Jetzt habe ich 300 erreicht. Das scheint optimal zu sein!",
+      "context": "Weil ich so die aktuelle Version testen kann. Aus diesem Grund füge ich auch hier optional zusätzlichen Text ein. Sehr schön!",
+      "source": "Mike Bakker",
+      "sourceUrl": "https://www.goodwillrun.de",
+      "publishDate": "2026-02-19",
+      "status": "review",
+      "shareTextEmotional": "Solltest du dir bei Gelegenheit mal anschauen.",
+      "createdAt": "2026-02-18T12:30:10.552Z",
+      "updatedAt": "2026-02-18T12:32:38.006Z"
     },
     {
-      "id": "2026-01-26",
-      "headline": "Neue Therapie heilt 90% der Sichelzellenanämie-Patienten",
-      "text": "Eine bahnbrechende Gentherapie zeigt in klinischen Studien eine Heilungsrate von über 90 Prozent bei Sichelzellenanämie. Die Behandlung, die nur eine einmalige Anwendung erfordert, könnte das Leben von Millionen Menschen weltweit grundlegend verbessern. Die Zulassung wird noch in diesem Jahr erwartet.",
-      "source": "New England Journal of Medicine",
-      "publish_date": "2026-01-26",
-      "status": "scheduled"
+      "id": "1771417336847-s8se3gdfb",
+      "headline": "Die ist eine Testtext",
+      "body": "Ich habe heute die Applikation bis zu diesem Stand entwickelt. Ich möchte nun gerne testen, welche Funktion bereits implementiert sind und wie gut die Performance ist. Aus diesem Grund schreibe ich hier einen belanglosen Text ein. Einfach nur deshalb, um die empfohlenen 200 - 500 Zeichen zu nutzen. Jetzt habe ich 300 erreicht. Das scheint optimal zu sein!",
+      "context": "Weil ich so die aktuelle Version testen kann. Aus diesem Grund füge ich auch hier optional zusätzlichen Text ein. Sehr schön!",
+      "source": "Mike Bakker",
+      "sourceUrl": "https://www.goodwillrun.de",
+      "publishDate": "2026-02-18",
+      "status": "published",
+      "shareTextEmotional": "Solltest du dir bei Gelegenheit mal anschauen.",
+      "createdAt": "2026-02-18T12:22:16.847Z",
+      "updatedAt": "2026-02-18T12:32:19.745Z"
+    },
+    {
+      "id": "1771417820078-0gq6z9yx4",
+      "headline": "Ozeane erholen sich schneller als erwartet",
+      "body": "Eine neue Langzeitstudie zeigt: Die Meeresschutzgebiete der letzten zehn Jahre wirken. Die Fischbestände in geschützten Zonen haben sich verdoppelt, Korallenriffe zeigen erste Zeichen der Regeneration. Das internationale Forscherteam spricht von einem Hoffnungsschimmer für die Ozeane.",
+      "source": "Nature Sustainability",
+      "sourceUrl": "https://www.nature.com/natsustain/",
+      "publishDate": "2026-02-17",
+      "status": "published",
+      "createdAt": "2026-02-18T12:30:20.078Z",
+      "updatedAt": "2026-02-18T12:30:20.078Z"
+    },
+    {
+      "id": "1770968296724-9hs0t5tky",
+      "headline": "Weltweiter CO2-Ausstoss sinkt erstmals seit Beginn der Messungen",
+      "body": "Erstmals in der Geschichte der systematischen Erfassung ist der weltweite CO2-Ausstoss im vergangenen Jahr gesunken - und das trotz wachsender Weltwirtschaft. Der Rückgang um 1,2 Prozent wurde vor allem durch den massiven Ausbau erneuerbarer Energien in China, Europa und den USA ermöglicht.",
+      "context": "Experten sehen darin einen historischen Wendepunkt, der zeigt, dass Wirtschaftswachstum und Klimaschutz vereinbar sind.",
+      "source": "International Energy Agency (IEA)",
+      "sourceUrl": "https://www.iea.org",
+      "publishDate": "2026-02-13",
+      "status": "published",
+      "createdAt": "2026-02-13T07:38:16.724Z",
+      "updatedAt": "2026-02-13T07:39:14.946Z"
+    },
+    {
+      "id": "2026-02-12",
+      "headline": "Gute Nachrichten, bitte!",
+      "body": "Klimawandel, Artensterben, Überfischung - Umweltprobleme sind aus der öffentlichen Diskussion nicht mehr wegzudenken. Die Aufmerksamkeit für sie hat in Europa sogar zugenommen, wie Befragungen der EU zeigen. Das bedeutet aber nicht, dass auch die Bereitschaft zu umweltfreundlichem Handeln gestiegen ist.",
+      "context": "Zwischen Umweltwissen und Umwelthandeln klafft eine große Lücke, sagt der deutsche Umweltpädagoge Udo Kuckartz. Diese Erkenntnis ist der erste Schritt zur Veränderung.",
+      "source": "GEO.de",
+      "sourceUrl": "https://www.geo.de/natur/oekologie/gute-nachrichten-bitte-30187868.html",
+      "publishDate": "2026-02-12",
+      "status": "published",
+      "createdAt": "2026-02-11T10:00:00.000Z",
+      "updatedAt": "2026-02-11T10:00:00.000Z"
+    },
+    {
+      "id": "2026-02-11",
+      "headline": "Gute Nachrichten, bitte!",
+      "body": "Klimawandel, Artensterben, Überfischung - Umweltprobleme sind aus der öffentlichen Diskussion nicht mehr wegzudenken. Die Aufmerksamkeit für sie hat in Europa sogar zugenommen, wie Befragungen der EU zeigen. Das bedeutet aber nicht, dass auch die Bereitschaft zu umweltfreundlichem Handeln gestiegen ist. Zwischen Umweltwissen und Umwelthandeln klafft eine große Lücke, sagt der deutsche Umweltpädagoge Udo Kuckartz.",
+      "source": "GEO.de",
+      "sourceUrl": "https://www.geo.de/natur/oekologie/gute-nachrichten-bitte-30187868.html",
+      "publishDate": "2026-02-11",
+      "status": "published",
+      "createdAt": "2026-02-10T10:00:00.000Z",
+      "updatedAt": "2026-02-10T10:00:00.000Z"
     },
     {
       "id": "2026-01-27",
       "headline": "Ozeane erholen sich schneller als erwartet",
-      "text": "Eine neue Langzeitstudie zeigt: Die Meeresschutzgebiete der letzten zehn Jahre wirken. Die Fischbestände in geschützten Zonen haben sich verdoppelt, Korallenriffe zeigen erste Zeichen der Regeneration. Das internationale Forscherteam spricht von einem \"Hoffnungsschimmer für die Ozeane\".",
+      "body": "Eine neue Langzeitstudie zeigt: Die Meeresschutzgebiete der letzten zehn Jahre wirken. Die Fischbestände in geschützten Zonen haben sich verdoppelt, Korallenriffe zeigen erste Zeichen der Regeneration. Das internationale Forscherteam spricht von einem Hoffnungsschimmer für die Ozeane.",
       "source": "Nature Sustainability",
-      "publish_date": "2026-01-27",
-      "status": "scheduled"
+      "sourceUrl": "https://www.nature.com/natsustain/",
+      "publishDate": "2026-01-27",
+      "status": "scheduled",
+      "createdAt": "2026-01-26T10:00:00.000Z",
+      "updatedAt": "2026-01-26T10:00:00.000Z"
+    },
+    {
+      "id": "2026-01-26",
+      "headline": "Mike hat die erste Claude Code Applikation namens GOOD NEWS gebaut!",
+      "body": "Mike hat mit GOOD NEWS erfolgreich seine erste Applikation auf Basis von Claude Code realisiert. Die Anwendung zeigt, wie sich KI-gestützte Entwicklung pragmatisch und schnell in marktreife Lösungen übersetzen lässt. GOOD NEWS bündelt relevante Inhalte effizient und macht komplexe Informationsströme nutzbar.",
+      "context": "Ein klarer Beweis dafür, wie technologische Neugier, strategisches Denken und Hands-on-Mentalität zusammenwirken.",
+      "source": "GOODWILLRUN",
+      "sourceUrl": "https://goodwillrun.de",
+      "publishDate": "2026-01-26",
+      "status": "published",
+      "createdAt": "2026-01-25T10:00:00.000Z",
+      "updatedAt": "2026-01-25T10:00:00.000Z"
+    },
+    {
+      "id": "2026-01-25",
+      "headline": "Weltweiter CO2-Ausstoss sinkt erstmals seit Beginn der Messungen",
+      "body": "Erstmals in der Geschichte der systematischen Erfassung ist der weltweite CO2-Ausstoss im vergangenen Jahr gesunken - und das trotz wachsender Weltwirtschaft. Der Rückgang um 1,2 Prozent wurde vor allem durch den massiven Ausbau erneuerbarer Energien in China, Europa und den USA ermöglicht.",
+      "context": "Experten sehen darin einen historischen Wendepunkt, der zeigt, dass Wirtschaftswachstum und Klimaschutz vereinbar sind.",
+      "source": "International Energy Agency (IEA)",
+      "sourceUrl": "https://www.iea.org",
+      "publishDate": "2026-01-25",
+      "status": "published",
+      "createdAt": "2026-01-24T10:00:00.000Z",
+      "updatedAt": "2026-01-24T10:00:00.000Z"
     }
   ]
 }
