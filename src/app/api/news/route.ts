@@ -1,48 +1,65 @@
 import { NextResponse } from 'next/server'
-import { promises as fs } from 'fs'
-import path from 'path'
-import type { NewsItem, NewsData } from '@/lib/types'
+import prisma from '@/lib/db'
+import type { NewsItem } from '@/lib/types'
 
-function getNewsFilePath(): string {
-  return path.join(process.cwd(), 'src', 'data', 'news.json')
-}
-
-function getTodayString(): string {
+function getTodayDate(): Date {
   const today = new Date()
-  return today.toISOString().split('T')[0]
+  today.setHours(0, 0, 0, 0)
+  return today
 }
 
-function generateId(): string {
-  return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+// Konvertiert Prisma-Objekt zu NewsItem (für Frontend-Kompatibilität)
+function toNewsItem(item: any): NewsItem {
+  return {
+    id: item.id,
+    headline: item.headline,
+    body: item.body,
+    context: item.context || undefined,
+    source: item.source,
+    sourceUrl: item.sourceUrl || undefined,
+    publishDate: item.publishDate.toISOString().split('T')[0],
+    status: item.status,
+    shareTextShort: item.shareTextShort || undefined,
+    shareTextNeutral: item.shareTextNeutral || undefined,
+    shareTextEmotional: item.shareTextEmotional || undefined,
+    createdBy: item.createdBy || undefined,
+    createdAt: item.createdAt.toISOString(),
+    updatedAt: item.updatedAt.toISOString(),
+    aiAssisted: item.aiAssisted || undefined,
+    trashedAt: item.trashedAt?.toISOString() || undefined,
+  }
 }
 
 // GET: Hole die Nachricht des Tages
 export async function GET() {
   try {
-    const newsFilePath = getNewsFilePath()
-    const fileContent = await fs.readFile(newsFilePath, 'utf8')
-    const data: NewsData = JSON.parse(fileContent)
+    const today = getTodayDate()
 
-    const today = getTodayString()
-
-    // Finde die Nachricht für heute (published oder scheduled mit heutigem Datum)
-    const todaysNews = data.news.find(
-      (item) =>
-        item.publishDate === today &&
-        (item.status === 'published' || item.status === 'scheduled')
-    )
+    // Finde die Nachricht für heute (published oder scheduled)
+    let todaysNews = await prisma.news.findFirst({
+      where: {
+        publishDate: today,
+        status: { in: ['published', 'scheduled'] },
+        trashedAt: null, // Nicht im Papierkorb
+      },
+    })
 
     if (todaysNews) {
-      return NextResponse.json(todaysNews)
+      return NextResponse.json(toNewsItem(todaysNews))
     }
 
     // Fallback: Zeige die neueste published Nachricht
-    const latestPublished = data.news
-      .filter((item) => item.status === 'published' && item.publishDate <= today)
-      .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())[0]
+    const latestPublished = await prisma.news.findFirst({
+      where: {
+        status: 'published',
+        publishDate: { lte: today },
+        trashedAt: null,
+      },
+      orderBy: { publishDate: 'desc' },
+    })
 
     if (latestPublished) {
-      return NextResponse.json(latestPublished)
+      return NextResponse.json(toNewsItem(latestPublished))
     }
 
     return NextResponse.json(null)
@@ -68,49 +85,48 @@ export async function POST(request: Request) {
       )
     }
 
-    const newsFilePath = getNewsFilePath()
-    const fileContent = await fs.readFile(newsFilePath, 'utf8')
-    const data: NewsData = JSON.parse(fileContent)
+    const publishDate = new Date(input.publishDate)
+    publishDate.setHours(0, 0, 0, 0)
 
-    const now = new Date().toISOString()
+    // Prüfe ob bereits ein Eintrag für dieses Datum existiert (nicht im Papierkorb)
+    const existing = await prisma.news.findFirst({
+      where: {
+        publishDate: publishDate,
+        trashedAt: null,
+      },
+    })
 
-    // Prüfe ob bereits ein Eintrag für dieses Datum existiert
-    const existingIndex = data.news.findIndex(
-      (item) => item.publishDate === input.publishDate
-    )
-
-    const newsItem: NewsItem = {
-      id: existingIndex >= 0 ? data.news[existingIndex].id : generateId(),
+    const newsData = {
       headline: input.headline,
       body: input.body,
-      context: input.context || undefined,
+      context: input.context || null,
       source: input.source,
-      sourceUrl: input.sourceUrl || undefined,
-      publishDate: input.publishDate,
+      sourceUrl: input.sourceUrl || null,
+      publishDate: publishDate,
       status: input.status || 'draft',
-      shareTextShort: input.shareTextShort || undefined,
-      shareTextNeutral: input.shareTextNeutral || undefined,
-      shareTextEmotional: input.shareTextEmotional || undefined,
-      createdBy: input.createdBy || undefined,
-      createdAt: existingIndex >= 0 ? data.news[existingIndex].createdAt : now,
-      updatedAt: now,
+      shareTextShort: input.shareTextShort || null,
+      shareTextNeutral: input.shareTextNeutral || null,
+      shareTextEmotional: input.shareTextEmotional || null,
+      createdBy: input.createdBy || null,
+      aiAssisted: input.aiAssisted || false,
     }
 
-    if (existingIndex >= 0) {
-      data.news[existingIndex] = newsItem
+    let newsItem
+
+    if (existing) {
+      // Update existierender Eintrag
+      newsItem = await prisma.news.update({
+        where: { id: existing.id },
+        data: newsData,
+      })
     } else {
-      data.news.push(newsItem)
+      // Neuer Eintrag
+      newsItem = await prisma.news.create({
+        data: newsData,
+      })
     }
 
-    // Sortiere nach Datum (neueste zuerst)
-    data.news.sort(
-      (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
-    )
-
-    // Speichere
-    await fs.writeFile(newsFilePath, JSON.stringify(data, null, 2))
-
-    return NextResponse.json({ success: true, news: newsItem })
+    return NextResponse.json({ success: true, news: toNewsItem(newsItem) })
   } catch (error) {
     console.error('POST /api/news error:', error)
     return NextResponse.json({ error: 'Fehler beim Speichern' }, { status: 500 })

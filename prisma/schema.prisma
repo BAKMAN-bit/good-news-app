@@ -1,0 +1,56 @@
+// Prisma Schema für GOOD NEWS
+// Dokumentation: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// News Status Enum
+enum NewsStatus {
+  draft
+  review
+  scheduled
+  published
+}
+
+// News Model - entspricht dem NewsItem TypeScript-Interface
+model News {
+  id        String   @id @default(cuid())
+
+  // Hauptinhalt
+  headline  String
+  body      String   @db.Text
+  context   String?  @db.Text
+
+  // Quelle
+  source    String
+  sourceUrl String?
+
+  // Veröffentlichung
+  publishDate DateTime @db.Date
+  status      NewsStatus @default(draft)
+
+  // Share-Texte (optional)
+  shareTextShort     String?
+  shareTextNeutral   String?
+  shareTextEmotional String?
+
+  // Metadaten
+  createdBy   String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  aiAssisted  Boolean   @default(false)
+
+  // Papierkorb
+  trashedAt   DateTime?
+
+  @@index([publishDate])
+  @@index([status])
+  @@index([trashedAt])
+}
