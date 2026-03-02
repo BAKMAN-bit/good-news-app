@@ -707,7 +707,7 @@ export default function Admin() {
                   <img
                     src={formData.imageUrl}
                     alt="Vorschau"
-                    className="max-h-48 rounded-lg object-cover border border-gray-200"
+                    className="w-full aspect-video object-cover rounded-lg border border-gray-200"
                   />
                   <button
                     type="button"
@@ -762,7 +762,7 @@ export default function Admin() {
                 </div>
               </div>
               <p className="text-xs text-gray-400 mt-1">
-                Unterstützte Formate: JPG, PNG, GIF, WebP (max. 5MB)
+                Empfohlenes Format: 1600×900px, Querformat (16:9). Max. 5MB.
               </p>
             </div>
 
@@ -1061,7 +1061,7 @@ export default function Admin() {
                     <img
                       src={item.imageUrl}
                       alt=""
-                      className="w-full h-32 object-cover rounded-md mb-2"
+                      className="w-full aspect-video object-cover rounded-md mb-2"
                     />
                   )}
                   <h3 className="font-medium text-gray-900 mb-1">

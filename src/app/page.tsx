@@ -220,11 +220,11 @@ export default function Home() {
       >
         {/* Bild (optional) */}
         {news.imageUrl && (
-          <div className="mb-8 animate-fade-in">
+          <div className="mb-6 animate-fade-in">
             <img
               src={news.imageUrl}
               alt=""
-              className="w-full max-h-64 object-cover rounded-lg shadow-sm"
+              className="w-full aspect-video object-cover rounded-lg"
             />
           </div>
         )}
