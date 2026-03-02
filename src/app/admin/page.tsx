@@ -42,6 +42,9 @@ export default function Admin() {
   const [trash, setTrash] = useState<NewsItem[]>([])
   const [showTrash, setShowTrash] = useState(false)
 
+  // Bild-Upload
+  const [imageUploading, setImageUploading] = useState(false)
+
   // URL-Parameter verarbeiten
   useEffect(() => {
     const editDate = searchParams.get('edit')
@@ -279,6 +282,7 @@ export default function Admin() {
       headline: item.headline,
       body: item.body,
       context: item.context || '',
+      imageUrl: item.imageUrl || '',
       source: item.source,
       sourceUrl: item.sourceUrl || '',
       publishDate: item.publishDate,
@@ -369,6 +373,45 @@ export default function Admin() {
     setFormData({ ...formData, headline: suggestion })
     setShowAiSuggestions(false)
     setAiSuggestions([])
+  }
+
+  // Bild-Upload Funktion
+  async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    setImageUploading(true)
+    setMessage('')
+
+    try {
+      const formDataUpload = new FormData()
+      formDataUpload.append('file', file)
+
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        body: formDataUpload,
+      })
+
+      const result = await response.json()
+
+      if (response.ok && result.url) {
+        setFormData({ ...formData, imageUrl: result.url })
+        setMessage('Bild erfolgreich hochgeladen')
+      } else {
+        setMessage(`Upload-Fehler: ${result.error}`)
+      }
+    } catch (error) {
+      setMessage('Fehler beim Upload')
+      console.error('Upload Error:', error)
+    } finally {
+      setImageUploading(false)
+      // Input zurücksetzen für erneuten Upload
+      e.target.value = ''
+    }
+  }
+
+  function removeImage() {
+    setFormData({ ...formData, imageUrl: '' })
   }
 
   // Statistiken
@@ -649,6 +692,77 @@ export default function Admin() {
               />
               <p className="text-xs text-gray-400 mt-1">
                 Wird im Frontend als aufklappbarer Bereich angezeigt
+              </p>
+            </div>
+
+            {/* Bild (optional) */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Bild <span className="text-gray-400">(optional)</span>
+              </label>
+
+              {/* Bild-Vorschau */}
+              {formData.imageUrl && (
+                <div className="mb-3 relative">
+                  <img
+                    src={formData.imageUrl}
+                    alt="Vorschau"
+                    className="max-h-48 rounded-lg object-cover border border-gray-200"
+                  />
+                  <button
+                    type="button"
+                    onClick={removeImage}
+                    className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+                    title="Bild entfernen"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {/* URL-Eingabe */}
+                <div>
+                  <input
+                    type="url"
+                    name="imageUrl"
+                    value={formData.imageUrl}
+                    onChange={handleChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Bild-URL eingeben"
+                  />
+                </div>
+
+                {/* Datei-Upload */}
+                <div>
+                  <label className="flex items-center justify-center gap-2 px-3 py-2 border border-gray-300 rounded-md cursor-pointer hover:bg-gray-50 transition-colors">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                      disabled={imageUploading}
+                    />
+                    {imageUploading ? (
+                      <>
+                        <span className="animate-spin">...</span>
+                        <span className="text-sm text-gray-600">Lädt hoch...</span>
+                      </>
+                    ) : (
+                      <>
+                        <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span className="text-sm text-gray-600">Bild hochladen</span>
+                      </>
+                    )}
+                  </label>
+                </div>
+              </div>
+              <p className="text-xs text-gray-400 mt-1">
+                Unterstützte Formate: JPG, PNG, GIF, WebP (max. 5MB)
               </p>
             </div>
 
@@ -943,6 +1057,13 @@ export default function Admin() {
                       </button>
                     </div>
                   </div>
+                  {item.imageUrl && (
+                    <img
+                      src={item.imageUrl}
+                      alt=""
+                      className="w-full h-32 object-cover rounded-md mb-2"
+                    />
+                  )}
                   <h3 className="font-medium text-gray-900 mb-1">
                     {item.headline}
                   </h3>

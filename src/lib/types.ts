@@ -15,6 +15,7 @@ export interface NewsItem {
   headline: string
   body: string                    // Umbenannt von "text" für Klarheit
   context?: string                // NEU: Warum ist das relevant?
+  imageUrl?: string               // NEU: Optionales Bild
 
   // Quelle
   source: string
@@ -48,6 +49,7 @@ export interface NewsFormData {
   headline: string
   body: string
   context: string
+  imageUrl: string
   source: string
   sourceUrl: string
   publishDate: string
@@ -82,6 +84,7 @@ export const EMPTY_FORM_DATA: NewsFormData = {
   headline: '',
   body: '',
   context: '',
+  imageUrl: '',
   source: '',
   sourceUrl: '',
   publishDate: '',

@@ -7,8 +7,7 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DATABASE_URL_UNPOOLED")
+  url       = env("PRISMA_DATABASE_URL")
 }
 
 // News Status Enum
@@ -27,6 +26,7 @@ model News {
   headline  String
   body      String   @db.Text
   context   String?  @db.Text
+  imageUrl  String?  // Optionales Bild (URL oder Vercel Blob)
 
   // Quelle
   source    String

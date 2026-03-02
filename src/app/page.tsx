@@ -218,6 +218,17 @@ export default function Home() {
         className="flex-1 flex flex-col justify-center px-6 py-8 max-w-2xl mx-auto w-full"
         aria-labelledby="news-headline"
       >
+        {/* Bild (optional) */}
+        {news.imageUrl && (
+          <div className="mb-8 animate-fade-in">
+            <img
+              src={news.imageUrl}
+              alt=""
+              className="w-full max-h-64 object-cover rounded-lg shadow-sm"
+            />
+          </div>
+        )}
+
         {/* Headline */}
         <h2
           id="news-headline"

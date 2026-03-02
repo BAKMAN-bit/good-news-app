@@ -1,19 +1,6 @@
 {
   "news": [
     {
-      "id": "1771417810552-fmvmjxyrg",
-      "headline": "Die ist eine Testtext",
-      "body": "Ich habe heute die Applikation bis zu diesem Stand entwickelt. Ich möchte nun gerne testen, welche Funktion bereits implementiert sind und wie gut die Performance ist. Aus diesem Grund schreibe ich hier einen belanglosen Text ein. Einfach nur deshalb, um die empfohlenen 200 - 500 Zeichen zu nutzen. Jetzt habe ich 300 erreicht. Das scheint optimal zu sein!",
-      "context": "Weil ich so die aktuelle Version testen kann. Aus diesem Grund füge ich auch hier optional zusätzlichen Text ein. Sehr schön!",
-      "source": "Mike Bakker",
-      "sourceUrl": "https://www.goodwillrun.de",
-      "publishDate": "2026-02-19",
-      "status": "review",
-      "shareTextEmotional": "Solltest du dir bei Gelegenheit mal anschauen.",
-      "createdAt": "2026-02-18T12:30:10.552Z",
-      "updatedAt": "2026-02-18T12:32:38.006Z"
-    },
-    {
       "id": "1771417336847-s8se3gdfb",
       "headline": "Die ist eine Testtext",
       "body": "Ich habe heute die Applikation bis zu diesem Stand entwickelt. Ich möchte nun gerne testen, welche Funktion bereits implementiert sind und wie gut die Performance ist. Aus diesem Grund schreibe ich hier einen belanglosen Text ein. Einfach nur deshalb, um die empfohlenen 200 - 500 Zeichen zu nutzen. Jetzt habe ich 300 erreicht. Das scheint optimal zu sein!",
@@ -107,5 +94,6 @@
       "createdAt": "2026-01-24T10:00:00.000Z",
       "updatedAt": "2026-01-24T10:00:00.000Z"
     }
-  ]
+  ],
+  "trash": []
 }

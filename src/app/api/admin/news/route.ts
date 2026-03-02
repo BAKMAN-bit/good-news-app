@@ -9,6 +9,7 @@ function toNewsItem(item: any): NewsItem {
     headline: item.headline,
     body: item.body,
     context: item.context || undefined,
+    imageUrl: item.imageUrl || undefined,
     source: item.source,
     sourceUrl: item.sourceUrl || undefined,
     publishDate: item.publishDate.toISOString().split('T')[0],
